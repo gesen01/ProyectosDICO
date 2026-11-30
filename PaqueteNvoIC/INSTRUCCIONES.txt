@@ -1,0 +1,5 @@
+1.- respaldar loc onstactos de contd y de contreg
+2.- correr los updates
+3.-verificar sumas de contd vs contreg
+4.-empatar id de contreg vs contd (NOTA NO EJECUTAR LÑA HERRAMIENTA DEL TABLERO SOLO REGENERAR LOS ID FALTANTES)
+5.-SACAR CONSAULTAS DE VALIDACIONDE CAMBIOS
