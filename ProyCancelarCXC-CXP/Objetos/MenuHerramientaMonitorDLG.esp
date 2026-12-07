@@ -1,11 +1,5 @@
 [MenuHerramientaMonitor.dlg/Dialogo]
-PosicionInicialAlturaCliente=138
-PosicionInicialIzquierda=518
-PosicionInicialArriba=343
-
-[MenuHerramientaMonitor.dlg/Dialogo.ListaAcciones]
-BloqueoMonitor=MonitorCancelaciones
-MonitorCancelaciones=(Fin)
+ListaAcciones.Cambios=Insertar<TAB>MonitorCancelaciones<TAB>3
 
 [MenuHerramientaMonitor.dlg/Acciones.MonitorCancelaciones]
 Nombre=MonitorCancelaciones
