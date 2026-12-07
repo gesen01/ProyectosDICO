@@ -45,7 +45,7 @@ DECLARE @IDCx TABLE(
 )
 
 INSERT INTO @IDCx
-SELECT ID,Modulo
+SELECT IDMov,Modulo
 FROM DICOMovCanceladosCx
 WHERE Cancelado=0
 
@@ -72,14 +72,14 @@ BEGIN
 			UPDATE DICOMovCanceladosCx SET LogDesc=CAST(@ok AS VARCHAR(15))+' - '+@OKRef
 										   ,FechaAfectacion=GETDATE()
 			WHERE Cancelado=0
-			AND ID=@ID
+			AND IDMov=@ID
 		ELSE
 			UPDATE DICOMovCanceladosCx SET Cancelado=1
 										   ,FechaCancelacion=GETDATE()
 										   ,FechaAfectacion=GETDATE()
 										   ,LogDesc=CAST(@ok AS VARCHAR(15))+' - '+@OKRef
 			WHERE Cancelado=0
-			AND ID=@ID
+			AND IDMov=@ID
 	END
 	SET @Contador=@Contador+1
 END
@@ -92,5 +92,4 @@ IF @Debug=1
 
 RETURN
 END
-
 

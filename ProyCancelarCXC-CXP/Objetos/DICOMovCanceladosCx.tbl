@@ -38,7 +38,7 @@ Visible=S
 TamanoValidacion=10
 TipoDatos=Numérico
 
-ValorRefrescar=Caso  Modulo<BR>  Es <T>CXC<T> Entonces SQL(<T>SELECT ID FROM CXC WHERE Mov=:tMov AND MovID=:tMovId<T>,Mov,MovID)<BR>  Es <T>CXP<T> Entonces SQL(<T>SELECT ID FROM CXP WHERE Mov=:tMov AND MovID=:tMovId<T>,Mov,MovID) <BR>Sino<BR>  Nulo<BR>Fin
+ValorRefrescar=Caso  Modulo<BR>  Es <T>CXC<T> Entonces SQL(<T>SELECT ID FROM CXC WHERE Mov=:tMov AND MovID=:tMovId<T>,Mov,MovID)<BR>  Es <T>CXP<T> Entonces SQL(<T>SELECT ID FROM CXP WHERE Mov=:tMov AND MovID=:tMovId<T>,Mov,MovID)<BR>  Es <T>GAS<T> Entonces SQL(<T>SELECT ID FROM Gasto WHERE Mov=:tMov AND MovID=:tMovId<T>,Mov,MovID)<BR>  Es <T>COMS<T> Entonces SQL(<T>SELECT ID FROM Compra WHERE Mov=:tMov AND MovID=:tMovId<T>,Mov,MovID)<BR>  Es <T>DIN<T> Entonces SQL(<T>SELECT ID FROM Dinero WHERE Mov=:tMov AND MovID=:tMovId<T>,Mov,MovID)<BR>Sino<BR>  Nulo<BR>Fin
 ConRefrescarCondiciones=S
 RefrescarTodoCondiciones=S
 [Mov]
@@ -54,7 +54,7 @@ AyudaMemRenglones=10
 AyudaMemEnBlanco=S
 AyudaMemOpc=Validar captura en la lista
 Requerido=S
-Formula=SQLEnLista(<T>SELECT mt.Mov FROM MovTipo AS mt WHERE Modulo IN (:tModuloCXC,:tModuloCXP)<T>,<T>CXC<T>,<T>CXP<T>)
+Formula=SQLEnLista(<T>SELECT mt.Mov FROM MovTipo AS mt WHERE Modulo IN (:tModuloCXC,:tModuloCXP,:tModuloDIN,:tModuloGas,:tModuloComs)<T>,<T>CXC<T>,<T>CXP<T>,<T>DIN<T>,<T>GAS<T>,<T>COMS<T>)
 [MovID]
 Clave=MovID
 Nombre=Mov ID
@@ -140,10 +140,18 @@ Tamano=255
 
 
 
+
+
+
 [Modulo.ListaOpciones]
 (Inicio)=CXC
 CXC=CXP
-CXP=(Fin)
+CXP=DIN
+DIN=COMS
+COMS=GAS
+GAS=(Fin)
+
+
 
 [Tabla.ListaCampos]
 (Inicio)=ID

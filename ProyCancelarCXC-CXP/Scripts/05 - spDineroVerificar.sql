@@ -5,10 +5,9 @@ SET LOCK_TIMEOUT -1
 SET QUOTED_IDENTIFIER OFF
 GO
 /***********************************************************
-* Descripcion:   Este script continene una validacion para las cacnelaciones de aquellos movimientos que tuvieron una cancelacion incorrecta en CXC y CXP
-* Fecha:   3 nov 2026
-* Autor: IGG
-*
+* Descripcion: Este script continene una validacion para las cacnelaciones de aquellos movimientos que tuvieron una cancelacion incorrecta en CXC y CXP
+* Fecha:   
+* Autor: 
 *
 * Log de cambios
 * Fecha		Modificado			Comentarios
@@ -18,9 +17,6 @@ GO
 IF EXISTS(SELECT * FROM sysobjects WHERE TYPE='p' AND NAME='spDineroVerificar')
 DROP PROCEDURE spDineroVerificar
 GO
-
-
-
 CREATE PROCEDURE  spDineroVerificar 
 @ID INT,
 	@Accion CHAR(20),
@@ -142,15 +138,14 @@ BEGIN
 			IF NOT (@MovTipo IN ('DIN.C', 'DIN.CP') AND @ID = @Corte)
 				SELECT @Ok = 30470
 
-		--IGG, 03 nov 2026 La siguiente validacion verifica que el ID  afectar no se encuentre en la tabla DICOMovCanceladosCx antes de continuar con las validaciones naturales de sistema
-		IF NOT EXISTS (SELECT 1 FROM DICOMovCanceladosCx WHERE ID=@ID AND Cancelado=0)
+		--La siguiente validacion verifica que el ID  afectar no se encuentre en la tabla DICOMovCanceladosCx antes de continuar con las validaciones naturales de sistema
+		IF NOT EXISTS (SELECT 1 FROM DICOMovCanceladosCx WHERE IDMov=@ID AND Cancelado=0)
 		BEGIN
 		
 			IF @MovTipo IN ('DIN.I', 'DIN.SD', 'DIN.E', 'DIN.F', 'DIN.SCH', 'DIN.INV', 'DIN.TI') AND @CtaDineroTipo <> 'CAJA'
 				IF ROUND(@Saldo, 2) <> ROUND(@ImporteTotal, 2)
 					SELECT @Ok = 60060
 		END
-
              IF @ID=3902705
                 SELECT @OK=NULL
 
@@ -158,8 +153,8 @@ BEGIN
 
 		IF @Conexion = 0
 		BEGIN
-			-- IGG, 03 nov 2026 La siguiente validacion verifica que el ID  afectar no se encuentre en la tabla DICOMovCanceladosCx antes de continuar con las validaciones naturales de sistema
-			IF NOT EXISTS (SELECT 1 FROM DICOMovCanceladosCx WHERE ID=@ID AND Cancelado=0)
+			--La siguiente validacion verifica que el ID  afectar no se encuentre en la tabla DICOMovCanceladosCx antes de continuar con las validaciones naturales de sistema
+			IF NOT EXISTS (SELECT 1 FROM DICOMovCanceladosCx WHERE IDMov=@ID AND Cancelado=0)
 			BEGIN
 				IF EXISTS (
 						SELECT *
@@ -290,10 +285,13 @@ BEGIN
 		IF @MovTipo NOT IN ('DIN.I', 'DIN.SD', 'DIN.E', 'DIN.F', 'DIN.SCH') AND @CtaDineroTipo <> 'CAJA'
 			IF @CtaDinero IS NULL
 				SELECT @Ok = 40120
-
-		IF @MovTipo = 'DIN.DA' AND @Estatus = 'PENDIENTE'
-			SELECT @Ok = 60040
-
+		
+		--La siguiente validacion verifica que el ID  afectar no se encuentre en la tabla DICOMovCanceladosCx antes de continuar con las validaciones naturales de sistema
+		IF NOT EXISTS (SELECT 1 FROM DICOMovCanceladosCx WHERE IDMov=@ID AND Cancelado=0)
+		BEGIN
+			IF @MovTipo = 'DIN.DA' AND @Estatus = 'PENDIENTE'
+				SELECT @Ok = 60040
+		END
 		IF @CtaDinero IS NOT NULL AND @Ok IS NULL AND @CtaDineroMoneda <> @MovMoneda AND @MovTipo NOT IN ('DIN.D', 'DIN.SD', 'DIN.SCH', 'DIN.RE', 'DIN.REI')
 			SELECT @Ok = 30040
 

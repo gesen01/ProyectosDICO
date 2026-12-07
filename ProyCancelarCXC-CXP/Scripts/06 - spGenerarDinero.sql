@@ -458,7 +458,7 @@ Original   EXEC xpCuentaDineroNivelSucursal @Empresa, @Sucursal, @FormaPago, @Ct
     BEGIN
       IF @Accion = 'CANCELAR'
 	  BEGIN
-		IF NOT EXISTS(SELECT 1 FROM DICOMovCanceladosCx WHERE ID=@ID)
+		IF NOT EXISTS(SELECT 1 FROM DICOMovCanceladosCx WHERE IDMov=@ID)
 			SELECT @Ok = 60060 
 	  END ELSE SELECT @Ok = 60065
       SELECT @OkRef = RTRIM(@DineroMov)+' '+LTRIM(Convert(Char, @DineroMovID))

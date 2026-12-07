@@ -567,11 +567,11 @@ IF @CxModulo = 'AGENT' SELECT @CxID = f.DID, @CxMov = f.DMov, @CxMovID = f.DMovI
 
 
 --IGG, 03 nov 2026 // Se valida que el ID a afectar no encuentre en la tabla DICOMovCanceladosCx para realizar esta validacion natural
-IF NOT EXISTS(SELECT 1 FROM DICOMovCanceladosCx WHERE ID=@ID AND Cancelado=0)
+IF NOT EXISTS(SELECT 1 FROM DICOMovCanceladosCx WHERE IDMov=@ID AND Cancelado=0)
 BEGIN
-IF @CxID IS NULL
-SELECT @Ok = 60060, @OkRef = 'Origen: '+RTRIM(@Mov)+' '+LTRIM(Convert(Char, @MovID))+ ' - Destino: '+RTRIM(@CxMov)+' '+LTRIM(Convert(Char, @CxMovID))
-END
+	IF @CxID IS NULL
+		SELECT @Ok = 60060, @OkRef = 'Origen: '+RTRIM(@Mov)+' '+LTRIM(Convert(Char, @MovID))+ ' - Destino: '+RTRIM(@CxMov)+' '+LTRIM(Convert(Char, @CxMovID))
+	END
 END
 /*
 IF @CxModulo = 'CXC' SELECT @CxID = ID FROM Cxc WHERE Empresa = @Empresa AND Mov = @CxMov AND MovID = @MovID AND Estatus NOT IN ('SINAFECTAR', 'CONFIRMAR', 'BORRADOR', 'CANCELADO') ELSE

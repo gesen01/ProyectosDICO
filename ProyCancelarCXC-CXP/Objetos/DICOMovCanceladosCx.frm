@@ -319,6 +319,12 @@ DICOMovCanceladosCx.LogDesc=(Fin)
 
 
 
+
+
+
+
+
+
 [Forma.ListaCarpetas]
 (Inicio)=FichaSinCancelar
 FichaSinCancelar=FichaProcesados
