@@ -325,6 +325,27 @@ DICOMovCanceladosCx.LogDesc=(Fin)
 
 
 
+
+
+
+
+
+
+
+[Acciones.Actualizar]
+Nombre=Actualizar
+Boton=82
+NombreEnBoton=S
+NombreDesplegar=&Actualizar
+EnBarraHerramientas=S
+EspacioPrevio=S
+TipoAccion=Expresion
+Expresion=ActualizarVista<BR>ActualizarForma<BR> Forma.IrCarpeta(<T>FichaProcesados<T>)
+Activo=S
+Visible=S
+
+
+
 [Forma.ListaCarpetas]
 (Inicio)=FichaSinCancelar
 FichaSinCancelar=FichaProcesados
@@ -334,4 +355,5 @@ FichaProcesados=(Fin)
 (Inicio)=Cerrar
 Cerrar=Guardar
 Guardar=Procesar
-Procesar=(Fin)
+Procesar=Actualizar
+Actualizar=(Fin)
