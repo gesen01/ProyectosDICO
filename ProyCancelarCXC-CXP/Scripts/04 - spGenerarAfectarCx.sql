@@ -11,6 +11,8 @@ GO
 *
 * Log de cambios
 * Fecha		Modificado			Comentarios
+* 11/12/2026					Se agregan unas nuevas varibles y obtencion de datos del origen del movimiento de dinero que se desea cancelar
+* 
 ************************************************************
 *  Version Inicial
 ************************************************************/
@@ -163,7 +165,11 @@ DECLARE
 @DefImpuesto 		float,
 @ZonaImpuesto		varchar(50),
 @ArrastrarMovID		bit,
-@AplicarDemas		bit
+@AplicarDemas		bit,
+--Variables usadas para la obtencion del origen del movimiento de CXP para su cancelacion
+@CXPOrigen			VARCHAR(25), 
+@CXPOrigenID		VARCHAR(25),
+@CXPID				INT
 SELECT @CxModulo = NULL,
 @CxMov    = NULL,
 @CxMovID  = NULL,
@@ -564,10 +570,22 @@ IF @CxModulo = 'CXC'   SELECT @CxID = f.DID, @CxMov = f.DMov, @CxMovID = f.DMovI
 IF @CxModulo = 'CXP'   SELECT @CxID = f.DID, @CxMov = f.DMov, @CxMovID = f.DMovID FROM MovFlujo f, Cxp e   WHERE f.Cancelado = 0 AND f.Empresa = @Empresa AND f.OModulo = @Modulo AND f.OID = @ID AND f.DModulo = @CxModulo AND f.DID = e.ID AND e.OrigenTipo IS NOT NULL ELSE
 IF @CxModulo = 'AGENT' SELECT @CxID = f.DID, @CxMov = f.DMov, @CxMovID = f.DMovID FROM MovFlujo f, Agent e WHERE f.Cancelado = 0 AND f.Empresa = @Empresa AND f.OModulo = @Modulo AND f.OID = @ID AND f.DModulo = @CxModulo AND f.DID = e.ID AND e.OrigenTipo IS NOT NULL
 
+IF @Modulo='DIN'
+BEGIN
+	SELECT @CXPOrigen=Origen
+		  ,@CXPOrigenID=OrigenID
+	FROM Dinero
+	WHERE ID=@ID
 
+	SELECT @CXPID=ID
+	FROM Cxp
+	WHERE Mov=@CXPOrigen
+	AND MovID=@CXPOrigenID
+
+END
 
 --IGG, 03 nov 2026 // Se valida que el ID a afectar no encuentre en la tabla DICOMovCanceladosCx para realizar esta validacion natural
-IF NOT EXISTS(SELECT 1 FROM DICOMovCanceladosCx WHERE IDMov=@ID AND Cancelado=0)
+IF NOT EXISTS(SELECT 1 FROM DICOMovCanceladosCx WHERE IDMov=@CXPID AND Cancelado=0)
 BEGIN
 	IF @CxID IS NULL
 		SELECT @Ok = 60060, @OkRef = 'Origen: '+RTRIM(@Mov)+' '+LTRIM(Convert(Char, @MovID))+ ' - Destino: '+RTRIM(@CxMov)+' '+LTRIM(Convert(Char, @CxMovID))
